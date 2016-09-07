@@ -2,6 +2,6 @@ The getting started section provides tutorials ranging from simple to advanced f
 
 ### The following tutorials are available ###
 
-- [Hello World Tutorial](Hello-World-Tutorial.md)
-- [Blogging Tutorial](Blogging-Tutorial.md)
-- [Orders Tutorial](Orders-Tutorial.md) 
+- [[Hello World Tutorial|Hello-World-Tutorial]]
+- [[Blogging Tutorial|Blogging-Tutorial]]
+- [[Orders Tutorial|Orders-Tutorial]] 

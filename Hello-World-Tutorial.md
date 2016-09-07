@@ -1,5 +1,3 @@
-## Hello World Tutorial ##
-
 In this "Hello World" tutorial, you will build a console application that will simulate a hypermedia API server handling of a client GET request for the "Worlds" resource collection.
 
 This tutorial will demonstrate the following:
@@ -11,22 +9,22 @@ This tutorial will demonstrate the following:
 
 *In this tutorial:*
 
-- Prerequisites
-- Create a new project
-- Install JsonApiFramwork.Server
-- Create your service model
-- Create your document context
-- Use your document context
+- [Prerequisites](#Prerequisites)
+- [Create a new project](#Create-a-new-project)
+- [Install JsonApiFramwork.Server](#Install-JsonApiFramwork.Server)
+- [Create your service model](#Create-your-service-model)
+- [Create your document context](#Create-your-document-context)
+- [Use your document context](#Use-your-document-context)
 
-> You can view this tutorial xxx on GitHub 
+> You can view the completed tutorial here xxx on GitHub 
 
-### Prerequisites
+## Prerequisites
 
 The following prerequisites are needed to complete this tutorial:
 - Visual Studio 2013 or higher
 - Latest version of NuGet Package Manager
 
-### Create a new project
+## Create a new project
 
 - Open Visual Studio 2013
 - File ‣ New ‣ Project...
@@ -35,14 +33,14 @@ The following prerequisites are needed to complete this tutorial:
 - Ensure you are targeting .NET Framework 4.5 or later
 - Name the project **"HelloWorld"** and click OK
 
-### Install JsonApiFramework.Server
+## Install JsonApiFramework.Server
 
 To use JsonApiFramework.Server, install the nuget package.
 - Tools ‣ NuGet Package Manager ‣ Package Manager Console
 - Make sure `nuget.org` is the Package source
 - Run `Install-Package JsonApiFramework.Server -Pre`
 
-### Create your service model
+## Create your service model
 
 Now it is time to define your service model for this tutorial.
 - Project ‣ Add Class...
@@ -86,7 +84,7 @@ namespace HelloWorld
 }
 ```
 
-### Create your document context
+## Create your document context
 
 Now it is time to define your document context for this tutorial. For this tutorial, we are not going to use any conventions and explicitly define all configuration for the respective service model.
 - Project ‣ Add Class...
@@ -176,7 +174,7 @@ namespace HelloWorld
 }
 ```
 
-### Use your document context
+## Use your document context
 
 You can now use your service model and document context to perform JSON API reading/building/writing. For this tutorial we will just build and write a JSON API resource collection document.
 - Open Program.cs
