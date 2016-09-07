@@ -354,37 +354,40 @@ using (var context = new BloggingContext())
     // Build/Write JSON API document.
     var document = context
         .NewDocument(currentRequestUrl)
+            // Document links
             .Links()
                 .AddSelfLink()
             .LinksEnd()
+
+            // Convert CLR Blog resource to JSON API resource
             .Resource(blog)
+                // Blog relationships
                 .Relationships()
-                    .Relationship("articles")
-                        .Links()
-                            .AddSelfLink()
-                            .AddRelatedLink()
-                        .LinksEnd()
-                    .RelationshipEnd()
+                    .AddRelationship("articles", Keywords.Self, Keywords.Related)
                 .RelationshipsEnd()
+                
+                // Blog links
                 .Links()
                     .AddSelfLink()
                 .LinksEnd()
             .ResourceEnd()
+
             .Included()
+                // Convert related "to-many" CLR Article resources to JSON API resources
+                // Automatically generate "to-many" resource linkage in blog to related articles
                 .ToMany(blog, "articles", articles)
+                    // Article relationships
                     .Relationships()
-                        .Relationship("author")
-                            .Links()
-                                .AddSelfLink()
-                                .AddRelatedLink()
-                            .LinksEnd()
-                        .RelationshipEnd()
+                        .AddRelationship("author", Keywords.Self, Keywords.Related)
                     .RelationshipsEnd()
+
+                    // Article links
                     .Links()
                         .AddSelfLink()
                     .LinksEnd()
                 .ToManyEnd()
             .IncludedEnd()
+
         .WriteDocument();
 
     // Serialize JSON API document into JSON. 

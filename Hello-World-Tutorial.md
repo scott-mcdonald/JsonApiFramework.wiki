@@ -42,10 +42,6 @@ To use JsonApiFramework.Server, install the nuget package.
 - Make sure `nuget.org` is the Package source
 - Run `Install-Package JsonApiFramework.Server -Pre`
 
-> If you get an error about "The 'System.Linq 4.0.0' package requires NuGet client version 'XXX' or above" do the following workaround:
-> - Run `Install-Package Humanizer -Version 2.1`, then run
-> - Run `Install-Package JsonApiFramework.Server -Pre`
-
 ### Create your service model
 
 Now it is time to define your service model for this tutorial.

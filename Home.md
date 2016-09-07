@@ -4,17 +4,19 @@
 
 ## Installing from NuGet
 
-Requires NuGet 2.8 or higher
+Requires NuGet 2.12 or higher
 
-[Install nuget package](https://docs.nuget.org/consume "Install nuget package") for JsonApiFramework [Client] or JsonApiFramework [Server] depending on whether you are reading and writing JSON API documents client-side or server-side respectively.
+[Install nuget package](https://docs.nuget.org/consume "Install nuget package") the respective nuget package for the following scenarios: 
 
-> You can install both if needed when applications will have the dual role of both a client and server of JSON API documents in the same application.
+> Note you can install both JsonApiFramework.Client and JsonApiFramework.Server in the same project if needed when applications will have the dual role of both a client and server of JSON API documents in the same application.
 
 #### Shared Service Model Only
 
-| Id | Name | Latest Version |
-| --- | --- | --- |
-| JsonApiFramework.Core | JsonApiFramework [Core] | 1.0.4-beta |
+Special case of creating an assembly containing just the service model intended to be shared by both client-side and server-side projects.
+
+| Id | Name |
+| --- | --- |
+| JsonApiFramework.Core | JsonApiFramework [Core] |
 
 To install the JsonApiFramework [Core] NuGet package, run the following command in the [Package Manager Console](https://docs.nuget.org/consume/package-manager-console)
 
@@ -22,9 +24,9 @@ To install the JsonApiFramework [Core] NuGet package, run the following command 
 
 ### Client-Side
 
-| Id | Name | Latest Version |
-| --- | --- |--- |
-| JsonApiFramework.Client | JsonApiFramework [Client] | 1.0.4-beta |
+| Id | Name |
+| --- | --- |
+| JsonApiFramework.Client | JsonApiFramework [Client] | 
 
 To install the JsonApiFramework [Client] nuget package, run the following command in the [Package Manager Console](https://docs.nuget.org/consume/package-manager-console)
 
@@ -32,9 +34,9 @@ To install the JsonApiFramework [Client] nuget package, run the following comman
 
 ### Server-Side
 
-| Id | Name | Latest Version |
-| --- | --- |--- |
-| JsonApiFramework.Server | JsonApiFramework [Server] | 1.0.4-beta |
+| Id | Name |
+| --- | --- |
+| JsonApiFramework.Server | JsonApiFramework [Server] |
 
 To install the JsonApiFramework [Server] nuget package, run the following command in the [Package Manager Console](https://docs.nuget.org/consume/package-manager-console)
 
