@@ -6,6 +6,7 @@
 
 * [[Hello World Tutorial|Hello-World-Tutorial]]
 * [[Blogging Tutorial|Blogging-Tutorial]]
+* [[Orders Tutorial|Orders-Tutorial]]
 
 ## Service Models
 
