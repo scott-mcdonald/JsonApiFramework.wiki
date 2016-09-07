@@ -9,12 +9,12 @@ This tutorial will demonstrate the following:
 
 *In this tutorial:*
 
-- [Prerequisites](#Prerequisites)
-- [Create a new project](#Create-a-new-project)
-- [Install JsonApiFramwork.Server](#Install-JsonApiFramwork.Server)
-- [Create your service model](#Create-your-service-model)
-- [Create your document context](#Create-your-document-context)
-- [Use your document context](#Use-your-document-context)
+- [Prerequisites](#prerequisites)
+- [Create a new project](#create-a-new-project)
+- [Install JsonApiFramwork.Server](#install-jsonapiframeworkserver)
+- [Create your service model](#create-your-service-model)
+- [Create your document context](#create-your-document-context)
+- [Use your document context](#use-your-document-context)
 
 > You can view the completed tutorial here xxx on GitHub 
 
