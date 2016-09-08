@@ -10,18 +10,6 @@ Requires NuGet 2.12 or higher
 
 > Note you can install both JsonApiFramework.Client and JsonApiFramework.Server in the same project if needed when applications will have the dual role of both a client and server of JSON API documents in the same application.
 
-#### Shared Service Model Only
-
-Special case of creating an assembly containing just the service model intended to be shared by both client-side and server-side projects.
-
-| Id | Name |
-| --- | --- |
-| JsonApiFramework.Core | JsonApiFramework [Core] |
-
-To install the JsonApiFramework [Core] NuGet package, run the following command in the [Package Manager Console](https://docs.nuget.org/consume/package-manager-console)
-
-> `PM> Install-Package JsonApiFramework.Core -Pre`
-
 ### Client-Side
 
 | Id | Name |
@@ -41,3 +29,15 @@ To install the JsonApiFramework [Client] nuget package, run the following comman
 To install the JsonApiFramework [Server] nuget package, run the following command in the [Package Manager Console](https://docs.nuget.org/consume/package-manager-console)
 
 > `PM> Install-Package JsonApiFramework.Server -Pre`
+
+#### Shared Service Model Only
+
+Special case of creating an assembly containing just the service model where the assembly is intended to be shared by both client-side and server-side projects.
+
+| Id | Name |
+| --- | --- |
+| JsonApiFramework.Core | JsonApiFramework [Core] |
+
+To install the JsonApiFramework [Core] NuGet package, run the following command in the [Package Manager Console](https://docs.nuget.org/consume/package-manager-console)
+
+> `PM> Install-Package JsonApiFramework.Core -Pre`

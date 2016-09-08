@@ -2,9 +2,9 @@ In this "Hello World" tutorial, you will build a console application that will s
 
 This tutorial will demonstrate the following:
 - Simple service model
-- Simple document context
-- Building and writing of a simple server-side JSON API resource collection document from sample data
-- Convert JSON API resource collection document to JSON
+- Simple server-side document context
+- Building and writing of JSON API documents with the server-side document context 
+- Convert JSON API documents to JSON
 - Output JSON to the console
 
 *In this tutorial:*
@@ -16,33 +16,35 @@ This tutorial will demonstrate the following:
 - [Create your document context](#create-your-document-context)
 - [Use your document context](#use-your-document-context)
 
-> You can view the completed tutorial here xxx on GitHub 
+> You can view the completed *HelloWorld* tutorial in the [JsonApiFramework.Samples](https://github.com/scott-mcdonald/JsonApiFramework.Samples) repository located in GitHub. 
 
-## Prerequisites
+## Prerequisites ##
 
 The following prerequisites are needed to complete this tutorial:
 - Visual Studio 2013 or higher
 - Latest version of NuGet Package Manager
 
-## Create a new project
+## Create a new project ##
 
 - Open Visual Studio 2013
 - File ‣ New ‣ Project...
 - From the left menu select Templates ‣ Visual C#
 - Select the **Console Application** project template
 - Ensure you are targeting .NET Framework 4.5 or later
-- Name the project **"HelloWorld"** and click OK
+- Name the project *HelloWorld* and click **OK**
 
-## Install JsonApiFramework.Server
+## Install JsonApiFramework.Server ##
 
 To use JsonApiFramework.Server, install the nuget package.
+
 - Tools ‣ NuGet Package Manager ‣ Package Manager Console
 - Make sure `nuget.org` is the Package source
 - Run `Install-Package JsonApiFramework.Server -Pre`
 
-## Create your service model
+## Create your service model ##
 
 Now it is time to define your service model for this tutorial.
+
 - Project ‣ Add Class...
 - Enter *WorldsServiceModel.cs* as the name and click **OK**
 - Replace the contents of the file with the following code
@@ -84,9 +86,10 @@ namespace HelloWorld
 }
 ```
 
-## Create your document context
+## Create your document context ##
 
 Now it is time to define your document context for this tutorial. For this tutorial, we are not going to use any conventions and explicitly define all configuration for the respective service model.
+
 - Project ‣ Add Class...
 - Enter *WorldsDocumentContext.cs* as the name and click **OK**
 - Replace the contents of the file with the following code
@@ -174,9 +177,10 @@ namespace HelloWorld
 }
 ```
 
-## Use your document context
+## Use your document context ##
 
 You can now use your service model and document context to perform JSON API reading/building/writing. For this tutorial we will just build and write a JSON API resource collection document.
+
 - Open Program.cs
 - Replace the contents of the file with the following code
 
