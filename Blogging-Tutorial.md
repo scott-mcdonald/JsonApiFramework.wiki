@@ -83,5 +83,75 @@ Now it is time to define your service model using conventions for this tutorial.
 
 - Ensure *Blogging.ServiceModel* is selected in the **Solution Explorer**
 - Project ‣ Add Class...
-- Enter *BloggingServiceModel.cs* as the name and click **OK**
+- Enter *Blog.cs* as the name and click **OK**
 - Replace the contents of the file with the following code
+
+```cs
+using JsonApiFramework;
+
+namespace Blogging.ServiceModel
+{
+    public class Blog : IResource
+    {
+        public long BlogId { get; set; }
+        public string Name { get; set; }
+    }
+}
+```
+
+- Ensure *Blogging.ServiceModel* is selected in the **Solution Explorer**
+- Project ‣ Add Class...
+- Enter *Article.cs* as the name and click **OK**
+- Replace the contents of the file with the following code
+
+```cs
+using JsonApiFramework;
+
+namespace Blogging.ServiceModel
+{
+    public class Article : IResource
+    {
+        public long ArticleId { get; set; }
+        public string Title { get; set; }
+        public string Text { get; set; }
+    }
+}
+```
+
+- Ensure *Blogging.ServiceModel* is selected in the **Solution Explorer**
+- Project ‣ Add Class...
+- Enter *Comment.cs* as the name and click **OK**
+- Replace the contents of the file with the following code
+
+```cs
+using JsonApiFramework;
+
+namespace Blogging.ServiceModel
+{
+    public class Comment : IResource
+    {
+        public long CommentId { get; set; }
+        public string Body { get; set; }
+    }
+}
+```
+
+- Ensure *Blogging.ServiceModel* is selected in the **Solution Explorer**
+- Project ‣ Add Class...
+- Enter *Person.cs* as the name and click **OK**
+- Replace the contents of the file with the following code
+
+```cs
+using JsonApiFramework;
+
+namespace Blogging.ServiceModel
+{
+    public class Person : IResource
+    {
+        public long PersonId { get; set; }
+        public string FirstName { get; set; }
+        public string LastName { get; set; }
+        public string Twitter { get; set; }
+    }
+}
+```
