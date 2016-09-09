@@ -15,6 +15,10 @@ This tutorial will demonstrate the following:
 - [Install JsonApiFramwork.Core](#install-jsonapiframeworkcore)
 - [Install JsonApiFramwork.Server](#install-jsonapiframeworkserver)
 - [Create your service model](#create-your-service-model)
+- [Create your hypermedia API server scaffolding](#create-your-hypermedia-api-server-scaffolding)
+- [Create your server-side document context](#Create-your-server-side-document-context)
+- [Use your server-side document context](#Use-your-server-side-document-context)
+- [Test your hypermedia API server with browser](#Test-your-hypermedia-api-server-with-browser)
 
 > You can view the completed *Blogging* tutorial in the [JsonApiFramework.Samples](https://github.com/scott-mcdonald/JsonApiFramework.Samples) repository located in GitHub. 
 
@@ -79,7 +83,7 @@ You are going to install the JsonApiFramework.Server nuget package into the *Blo
 
 ## Create your service model ##
 
-Now it is time to define your service model using conventions for this tutorial.
+Now it is time to define your service model resources for this tutorial.
 
 - Ensure *Blogging.ServiceModel* is selected in the **Solution Explorer**
 - Project ‣ Add Class...
@@ -155,3 +159,154 @@ namespace Blogging.ServiceModel
     }
 }
 ```
+
+Now it is time to define your service model resource configurations for this tutorial. Note the conventions coming a little later will configure all the resource metadata except for the relationships between resources.
+
+- Ensure *Blogging.ServiceModel* is selected in the **Solution Explorer**
+- Project ‣ Add Class...
+- Enter *BlogConfiguration.cs* as the name and click **OK**
+- Replace the contents of the file with the following code
+
+```cs
+using JsonApiFramework.ServiceModel.Configuration;
+
+namespace Blogging.ServiceModel
+{
+    public class BlogConfiguration : ResourceTypeBuilder<Blog>
+    {
+        public BlogConfiguration()
+        {
+            // Relationships
+            this.ToManyRelationship<Article>("articles");
+        }
+    }
+}
+```
+
+- Ensure *Blogging.ServiceModel* is selected in the **Solution Explorer**
+- Project ‣ Add Class...
+- Enter *ArticleConfiguration.cs* as the name and click **OK**
+- Replace the contents of the file with the following code
+
+```cs
+using JsonApiFramework.ServiceModel.Configuration;
+
+namespace Blogging.ServiceModel
+{
+    public class ArticleConfiguration : ResourceTypeBuilder<Article>
+    {
+        public ArticleConfiguration()
+        {
+            // Relationships
+            this.ToOneRelationship<Person>("author");
+            this.ToManyRelationship<Comment>("comments");
+        }
+    }
+}
+```
+
+- Ensure *Blogging.ServiceModel* is selected in the **Solution Explorer**
+- Project ‣ Add Class...
+- Enter *CommentConfiguration.cs* as the name and click **OK**
+- Replace the contents of the file with the following code
+
+```cs
+using JsonApiFramework.ServiceModel.Configuration;
+
+namespace Blogging.ServiceModel
+{
+    public class CommentConfiguration : ResourceTypeBuilder<Comment>
+    {
+        public CommentConfiguration()
+        {
+            // Relationships
+            this.ToOneRelationship<Person>("author");
+        }
+    }
+}
+```
+
+- Ensure *Blogging.ServiceModel* is selected in the **Solution Explorer**
+- Project ‣ Add Class...
+- Enter *PersonConfiguration.cs* as the name and click **OK**
+- Replace the contents of the file with the following code
+
+```cs
+using JsonApiFramework.ServiceModel.Configuration;
+
+namespace Blogging.ServiceModel
+{
+    public class PersonConfiguration : ResourceTypeBuilder<Person>
+    {
+        public PersonConfiguration()
+        {
+            // Relationships
+            this.ToManyRelationship<Article>("articles");
+            this.ToManyRelationship<Comment>("comments");
+        }
+    }
+}
+```
+
+Now it is time to define your conventions and service model factory method for this tutorial.
+ 
+- Ensure *Blogging.ServiceModel* is selected in the **Solution Explorer**
+- Project ‣ Add Class...
+- Enter *Configuration.cs* as the name and click **OK**
+- Replace the contents of the file with the following code
+
+```cs
+using JsonApiFramework.ServiceModel;
+using JsonApiFramework.ServiceModel.Configuration;
+using JsonApiFramework.ServiceModel.Conventions;
+
+namespace Blogging.ServiceModel
+{
+    public static class ConfigurationFactory
+    {
+        public static ConventionSet CreateConventions()
+        {
+            var conventionSetBuilder = new ConventionSetBuilder();
+
+            conventionSetBuilder.ApiAttributeNamingConventions()
+                                .AddStandardMemberNamingConvention();
+
+            conventionSetBuilder.ApiTypeNamingConventions()
+                                .AddPluralNamingConvention()
+                                .AddStandardMemberNamingConvention();
+
+            conventionSetBuilder.ResourceTypeConventions()
+                                .AddPropertyDiscoveryConvention();
+
+            var conventions = conventionSetBuilder.Create();
+            return conventions;
+        }
+
+        public static IServiceModel CreateServiceModel()
+        {
+            var serviceModelBuilder = new ServiceModelBuilder();
+
+            serviceModelBuilder.Configurations.Add(new ArticleConfiguration());
+            serviceModelBuilder.Configurations.Add(new BlogConfiguration());
+            serviceModelBuilder.Configurations.Add(new CommentConfiguration());
+            serviceModelBuilder.Configurations.Add(new PersonConfiguration());
+
+            var conventions = CreateConventions();
+            var serviceModel = serviceModelBuilder.Create(conventions);
+            return serviceModel;
+        }
+    }
+}
+```
+
+At this point, the shared service model assembly is complete. It contains the service model resources and a factory class to create the conventions and service model object needed by either a *client-side* or *server-side* document context.
+
+## Create your hypermedia API server scaffolding ##
+
+## Create your server-side document context ##
+
+## Use your server-side document context ##
+
+## Test your hypermedia API server with browser ##
+
+

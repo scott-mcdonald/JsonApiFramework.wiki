@@ -172,6 +172,9 @@ namespace Blogging
                 .SetApiPropertyName("twitter");
 
             // Relationships
+            this.ToManyRelationship<Article>("articles")
+                .SetApiRelPathSegment("articles");
+
             this.ToManyRelationship<Comment>("comments")
                 .SetApiRelPathSegment("comments");
         }
@@ -224,6 +227,7 @@ namespace Blogging
         public PersonConfiguration()
         {
             // Relationships
+            this.ToManyRelationship<Article>("articles");
             this.ToManyRelationship<Comment>("comments");
         }
     }
