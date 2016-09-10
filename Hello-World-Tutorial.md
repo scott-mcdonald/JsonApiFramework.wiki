@@ -281,7 +281,9 @@ namespace HelloWorld
 }
 ```
 
-will create the following example JSON
+- Debug ‣ Start Without Debugging
+
+You will see something like the following sample JSON printed to the console.
 
 ``` json
 {
