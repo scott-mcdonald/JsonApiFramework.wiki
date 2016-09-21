@@ -10,11 +10,14 @@ This tutorial will demonstrate the following:
 *In this tutorial:*
 
 - [Prerequisites](#prerequisites)
-- [Create a new project](#create-a-new-project)
-- [Install JsonApiFramwork.Server](#install-jsonapiframeworkserver)
+- [Create new projects](#create-new-projects)
+- [Install JsonApiFramework.Core nuget package](#install-jsonapiframeworkcore-nuget-package)
+- [Install JsonApiFramework.Server nuget package](#install-jsonapiframeworkserver-nuget-package)
 - [Create your service model](#create-your-service-model)
-- [Create your document context](#create-your-document-context)
-- [Use your document context](#use-your-document-context)
+- [Create your hypermedia API server scaffolding](#create-your-hypermedia-api-server-scaffolding)
+- [Create your server-side document context](#create-your-server-side-document-context)
+- [Use your server-side document context](#use-your-server-side-document-context)
+- [Test your hypermedia API server with browser](#test-your-hypermedia-api-server-with-browser)
 
 > You can view the completed *HelloWorld* tutorial in the [JsonApiFramework.Samples](https://github.com/scott-mcdonald/JsonApiFramework.Samples) repository located in GitHub. 
 
@@ -33,7 +36,7 @@ The following prerequisites are needed to complete this tutorial:
 - Ensure you are targeting .NET Framework 4.5 or later
 - Name the project *HelloWorld* and click **OK**
 
-## Install JsonApiFramework.Server ##
+## Install JsonApiFramework.Server nuget package ##
 
 To use JsonApiFramework.Server, install the nuget package.
 
