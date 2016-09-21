@@ -25,7 +25,7 @@ This tutorial will demonstrate the following:
 - [Create your hypermedia API server scaffolding](#create-your-hypermedia-api-server-scaffolding)
 - [Create your server-side document context](#create-your-server-side-document-context)
 - [Use your server-side document context](#use-your-server-side-document-context)
-- [Test your hypermedia API server with browser](#Test-your-hypermedia-api-server-with-browser)
+- [Test your hypermedia API server with browser](#test-your-hypermedia-api-server-with-browser)
 
 > You can view the completed *Blogging* tutorial in the [JsonApiFramework.Samples](https://github.com/scott-mcdonald/JsonApiFramework.Samples) repository located in GitHub. 
 
