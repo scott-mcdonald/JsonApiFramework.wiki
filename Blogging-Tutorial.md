@@ -19,12 +19,12 @@ This tutorial will demonstrate the following:
 
 - [Prerequisites](#prerequisites)
 - [Create new projects](#create-new-projects)
-- [Install JsonApiFramwork.Core](#install-jsonapiframeworkcore)
-- [Install JsonApiFramwork.Server](#install-jsonapiframeworkserver)
+- [Install JsonApiFramework.Core nuget package](#install-jsonapiframeworkcore-nuget-package)
+- [Install JsonApiFramwork.Server nuget package](#install-jsonapiframeworkserver-nuget-package)
 - [Create your service model](#create-your-service-model)
 - [Create your hypermedia API server scaffolding](#create-your-hypermedia-api-server-scaffolding)
-- [Create your server-side document context](#Create-your-server-side-document-context)
-- [Use your server-side document context](#Use-your-server-side-document-context)
+- [Create your server-side document context](#create-your-server-side-document-context)
+- [Use your server-side document context](#use-your-server-side-document-context)
 - [Test your hypermedia API server with browser](#Test-your-hypermedia-api-server-with-browser)
 
 > You can view the completed *Blogging* tutorial in the [JsonApiFramework.Samples](https://github.com/scott-mcdonald/JsonApiFramework.Samples) repository located in GitHub. 
@@ -485,84 +485,6 @@ You should now have the following 5 controller classes in the *Blogging.WebServi
 - CommentsController.cs 
 - PeopleController.cs 
 
-## Create your server-side document context ##
-
-Now it is time to define your document context for this tutorial. For this tutorial, we are going to use the conventions and service model defined in the *Blogging.ServiceModel* project. 
-
-- Ensure *Blogging.WebService* is selected in the **Solution Explorer**
-- Project ‣ Add Class...
-- Enter *BloggingDocumentContext.cs* as the name and click **OK**
-- Replace the contents of the file with the following code
-
-```cs
-using System;
-using System.Diagnostics.Contracts;
-
-using Blogging.ServiceModel;
-
-using JsonApiFramework;
-using JsonApiFramework.Http;
-using JsonApiFramework.JsonApi;
-using JsonApiFramework.Server;
-
-namespace Blogging.WebService
-{
-    public class BloggingDocumentContext : DocumentContext
-    {
-        #region Constructors
-        public BloggingDocumentContext(Uri currentRequestUrl)
-        {
-            Contract.Requires(currentRequestUrl != null);
-
-            var urlBuilderConfiguration = CreateUrlBuilderConfiguration(currentRequestUrl);
-            this.UrlBuilderConfiguration = urlBuilderConfiguration;
-        }
-
-        public BloggingDocumentContext(Uri currentRequestUrl, Document document)
-            : base(document)
-        {
-            Contract.Requires(currentRequestUrl != null);
-
-            var urlBuilderConfiguration = CreateUrlBuilderConfiguration(currentRequestUrl);
-            this.UrlBuilderConfiguration = urlBuilderConfiguration;
-        }
-        #endregion
-
-        #region DocumentContext Overrides
-        protected override void OnConfiguring(IDocumentContextOptionsBuilder optionsBuilder)
-        {
-            Contract.Requires(optionsBuilder != null);
-
-            var conventions = ConfigurationFactory.CreateConventions();
-            var serviceModel = ConfigurationFactory.CreateServiceModel();
-            var urlBuilderConfiguration = this.UrlBuilderConfiguration;
-
-            optionsBuilder.UseConventions(conventions);
-            optionsBuilder.UseServiceModel(serviceModel);
-            optionsBuilder.UseUrlBuilderConfiguration(urlBuilderConfiguration);
-        }
-        #endregion
-
-        #region Properties
-        private IUrlBuilderConfiguration UrlBuilderConfiguration { get; set; }
-        #endregion
-
-        #region Methods
-        private static UrlBuilderConfiguration CreateUrlBuilderConfiguration(Uri currentRequestUrl)
-        {
-            Contract.Requires(currentRequestUrl != null);
-
-            var scheme = currentRequestUrl.Scheme;
-            var host = currentRequestUrl.Host;
-            var port = currentRequestUrl.Port;
-            var urlBuilderConfiguration = new UrlBuilderConfiguration(scheme, host, port);
-            return urlBuilderConfiguration;
-        }
-        #endregion
-    }
-}
-```
-
 ## Create your server-side data access layer ##
 
 Now it is time to define your data access layer for this tutorial. For this tutorial, we are going to abstract all blogging data access with a simple *repository*. When the repository is first created, you shall seed it with random data to have content to work with.
@@ -793,6 +715,84 @@ namespace Blogging.WebService
             People = new List<Person>();
 
             Seed();
+        }
+        #endregion
+    }
+}
+```
+
+## Create your server-side document context ##
+
+Now it is time to define your document context for this tutorial. For this tutorial, we are going to use the conventions and service model defined in the *Blogging.ServiceModel* project. 
+
+- Ensure *Blogging.WebService* is selected in the **Solution Explorer**
+- Project ‣ Add Class...
+- Enter *BloggingDocumentContext.cs* as the name and click **OK**
+- Replace the contents of the file with the following code
+
+```cs
+using System;
+using System.Diagnostics.Contracts;
+
+using Blogging.ServiceModel;
+
+using JsonApiFramework;
+using JsonApiFramework.Http;
+using JsonApiFramework.JsonApi;
+using JsonApiFramework.Server;
+
+namespace Blogging.WebService
+{
+    public class BloggingDocumentContext : DocumentContext
+    {
+        #region Constructors
+        public BloggingDocumentContext(Uri currentRequestUrl)
+        {
+            Contract.Requires(currentRequestUrl != null);
+
+            var urlBuilderConfiguration = CreateUrlBuilderConfiguration(currentRequestUrl);
+            this.UrlBuilderConfiguration = urlBuilderConfiguration;
+        }
+
+        public BloggingDocumentContext(Uri currentRequestUrl, Document document)
+            : base(document)
+        {
+            Contract.Requires(currentRequestUrl != null);
+
+            var urlBuilderConfiguration = CreateUrlBuilderConfiguration(currentRequestUrl);
+            this.UrlBuilderConfiguration = urlBuilderConfiguration;
+        }
+        #endregion
+
+        #region DocumentContext Overrides
+        protected override void OnConfiguring(IDocumentContextOptionsBuilder optionsBuilder)
+        {
+            Contract.Requires(optionsBuilder != null);
+
+            var conventions = ConfigurationFactory.CreateConventions();
+            var serviceModel = ConfigurationFactory.CreateServiceModel();
+            var urlBuilderConfiguration = this.UrlBuilderConfiguration;
+
+            optionsBuilder.UseConventions(conventions);
+            optionsBuilder.UseServiceModel(serviceModel);
+            optionsBuilder.UseUrlBuilderConfiguration(urlBuilderConfiguration);
+        }
+        #endregion
+
+        #region Properties
+        private IUrlBuilderConfiguration UrlBuilderConfiguration { get; set; }
+        #endregion
+
+        #region Methods
+        private static UrlBuilderConfiguration CreateUrlBuilderConfiguration(Uri currentRequestUrl)
+        {
+            Contract.Requires(currentRequestUrl != null);
+
+            var scheme = currentRequestUrl.Scheme;
+            var host = currentRequestUrl.Host;
+            var port = currentRequestUrl.Port;
+            var urlBuilderConfiguration = new UrlBuilderConfiguration(scheme, host, port);
+            return urlBuilderConfiguration;
         }
         #endregion
     }

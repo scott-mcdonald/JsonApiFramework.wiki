@@ -10,14 +10,11 @@ This tutorial will demonstrate the following:
 *In this tutorial:*
 
 - [Prerequisites](#prerequisites)
-- [Create new projects](#create-new-projects)
-- [Install JsonApiFramework.Core nuget package](#install-jsonapiframeworkcore-nuget-package)
+- [Create a new project](#create-a-new-project)
 - [Install JsonApiFramework.Server nuget package](#install-jsonapiframeworkserver-nuget-package)
 - [Create your service model](#create-your-service-model)
-- [Create your hypermedia API server scaffolding](#create-your-hypermedia-api-server-scaffolding)
-- [Create your server-side document context](#create-your-server-side-document-context)
-- [Use your server-side document context](#use-your-server-side-document-context)
-- [Test your hypermedia API server with browser](#test-your-hypermedia-api-server-with-browser)
+- [Create your document context](#create-your-document-context)
+- [Use your document context](#use-your-document-context)
 
 > You can view the completed *HelloWorld* tutorial in the [JsonApiFramework.Samples](https://github.com/scott-mcdonald/JsonApiFramework.Samples) repository located in GitHub. 
 
