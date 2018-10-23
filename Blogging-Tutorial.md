@@ -104,7 +104,6 @@ namespace Blogging.ServiceModel
 {
     public class ApiEntryPoint : IResource
     {
-        public string Id { get; set; }
         public string Message { get; set; }
         public string Version { get; set; }
     }
@@ -216,7 +215,8 @@ namespace Blogging.ServiceModel.Configurations
         {
             // ResourceIdentity
             // Explicitly set the JSON API type as "api-entry-point".
-            this.ResourceIdentity(x => x.Id)
+            // Configure ApiEntryPoint resource as a "singleton" by not specifiying any identifier property.
+            this.ResourceIdentity()
                 .SetApiType("api-entry-point");
         }
     }
@@ -371,6 +371,9 @@ namespace Blogging.ServiceModel
             serviceModelBuilder.Configurations.Add(new BlogConfiguration());
             serviceModelBuilder.Configurations.Add(new CommentConfiguration());
             serviceModelBuilder.Configurations.Add(new PersonConfiguration());
+
+            // Configure the ApiEntryPoint resource as the "home" document.
+            serviceModelBuilder.HomeResource<ApiEntryPoint>();
 
             var conventions = CreateConventions();
             var serviceModel = serviceModelBuilder.Create(conventions);
@@ -829,7 +832,6 @@ namespace Blogging.WebService.Controllers
         {
             var apiEntryPoint = new ApiEntryPoint
                 {
-                    Id = String.Empty,
                     Message = @"Entry point into the Blogging Hypermedia API powered by JsonApiFramework [Server]." + " " +
                               "Implements the JSON API 1.0 specification.",
                     Version = "1.0"
@@ -1663,7 +1665,6 @@ Your browser should now open at the Blogging API entry point where you should se
   },
   "data": {
     "type": "api-entry-point",
-    "id": null,
     "attributes": {
       "message": "Entry point into the Blogging Hypermedia API powered by JsonApiFramework [Server]. "
                  "Implements the JSON API 1.0 specification.",
