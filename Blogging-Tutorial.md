@@ -102,7 +102,7 @@ using JsonApiFramework;
 
 namespace Blogging.ServiceModel
 {
-    public class ApiEntryPoint : IResource
+    public class ApiEntryPoint
     {
         public string Message { get; set; }
         public string Version { get; set; }
@@ -120,7 +120,7 @@ using JsonApiFramework;
 
 namespace Blogging.ServiceModel
 {
-    public class Blog : IResource
+    public class Blog
     {
         public long BlogId { get; set; }
         public string Name { get; set; }
@@ -138,7 +138,7 @@ using JsonApiFramework;
 
 namespace Blogging.ServiceModel
 {
-    public class Article : IResource
+    public class Article
     {
         public long BlogId { get; set; }
         public long AuthorId { get; set; }
@@ -160,7 +160,7 @@ using JsonApiFramework;
 
 namespace Blogging.ServiceModel
 {
-    public class Comment : IResource
+    public class Comment
     {
         public long ArticleId { get; set; }
         public long AuthorId { get; set; }
@@ -181,7 +181,7 @@ using JsonApiFramework;
 
 namespace Blogging.ServiceModel
 {
-    public class Person : IResource
+    public class Person
     {
         public long PersonId { get; set; }
         public string FirstName { get; set; }

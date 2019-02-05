@@ -28,26 +28,26 @@ The following is an example *Blogging* domain model of CLR resources that could 
 ```cs
 namespace Blogging
 {
-    public class Blog : IResource
+    public class Blog
     {
         public long BlogId { get; set; }
         public string Name { get; set; }
     }
     
-    public class Article : IResource
+    public class Article
     {
         public long ArticleId { get; set; }
         public string Title { get; set; }
         public string Text { get; set; }
     }
     
-    public class Comment : IResource
+    public class Comment
     {
         public long CommentId { get; set; }
         public string Body { get; set; }
     }
     
-    public class Person : IResource
+    public class Person
     {
         public long PersonId { get; set; }
         public string FirstName { get; set; }
@@ -56,8 +56,6 @@ namespace Blogging
     }
 }
 ```
-
-> `IResource` abstracts the concept of a CLR resource. This is a marker interface and has no methods. Rationale for requiring this interface is to "mark" resource classes for compile-time generic constraint purposes. This aids in compile-time checks and generic inferences in the progressive fluent style builder interfaces/classes of the framework.
 
 ### Service Model Configuration
 
