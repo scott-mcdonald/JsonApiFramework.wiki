@@ -18,7 +18,7 @@ Requires NuGet 2.12 or higher
 
 To install the JsonApiFramework [Client] nuget package, run the following command in the [Package Manager Console](https://docs.nuget.org/consume/package-manager-console)
 
-> `PM> Install-Package JsonApiFramework.Client -Pre`
+> `PM> Install-Package JsonApiFramework.Client`
 
 ### Server-Side
 
@@ -28,7 +28,7 @@ To install the JsonApiFramework [Client] nuget package, run the following comman
 
 To install the JsonApiFramework [Server] nuget package, run the following command in the [Package Manager Console](https://docs.nuget.org/consume/package-manager-console)
 
-> `PM> Install-Package JsonApiFramework.Server -Pre`
+> `PM> Install-Package JsonApiFramework.Server`
 
 #### Shared Service Model Only
 
@@ -40,4 +40,4 @@ Special case of creating an assembly containing just the service model where the
 
 To install the JsonApiFramework [Core] NuGet package, run the following command in the [Package Manager Console](https://docs.nuget.org/consume/package-manager-console)
 
-> `PM> Install-Package JsonApiFramework.Core -Pre`
+> `PM> Install-Package JsonApiFramework.Core`
